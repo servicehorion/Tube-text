@@ -1,0 +1,58 @@
+/* Inter - police du design Superdesign */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Cabinet Grotesk - police alternative */
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,600,700,800&display=swap');
+
+/* Satoshi - police alternative */
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-cabinet: 'Cabinet Grotesk', sans-serif;
+  --font-satoshi: 'Satoshi', sans-serif;
+  --color-brand-orange: #FF6B35;
+  --color-brand-dark: #1A1A2E;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* View Transition API — partagé entre toutes les pages */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(main-content) { animation: 0.25s ease-out both fade-out; }
+::view-transition-new(main-content) { animation: 0.25s ease-in 0.1s both fade-in; }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fade-in  { from { opacity: 0; } to { opacity: 1; } }
+::view-transition-old(main-header),
+::view-transition-new(main-header),
+::view-transition-old(bottom-nav),
+::view-transition-new(bottom-nav) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Utilitaire no-scrollbar — partagé entre toutes les pages */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
